@@ -82,6 +82,11 @@ Argumentos: `mundo` (incendio|bosque), `vehiculo` (tarot650pro|tarot650|cuadriro
 0.35), `viento`, `gui`, `csv`. `controlador:=ardupilot` requiere ArduCopter SITL en
 `~/ardupilot` y el plugin `ardupilot_gazebo` (ver [Con ArduPilot SITL](#con-ardupilot-sitl)).
 
+La vista de Gazebo arranca mirando al incendio. Para que siga al dron desde atrás, con la
+simulación corriendo, en otra terminal (desde `src/cuadrirotor_sim`):
+
+    ~/.venvs/yolo/bin/python scripts/seguir_dron.py
+
 ## Con ArduPilot SITL
 
 La búsqueda (o la órbita) pilotada por ArduCopter 4.7.2 SITL en lugar de los controladores de ROS 2:
