@@ -459,6 +459,9 @@ Agrega estos argumentos al comando del paso 5:
   misiones y verás tus cajas en el panel, aunque el dron no las use para moverse.
 - **Pilotado por ArduPilot:** `controlador:=ardupilot` (README, sección *Con ArduPilot SITL*).
 - **Mejorar tu red con imágenes de este simulador:**
+  - `scripts/grabar_camara.py` guarda imágenes de la cámara del dron mientras vuela, para
+    etiquetarlas en Roboflow y reentrenar en Colab. Con la simulación corriendo, en otra terminal:
+    `~/.venvs/yolo/bin/python scripts/grabar_camara.py --salida ~/imagenes_dron --periodo 2`.
   - `scripts/capturar_dataset.py` genera imágenes ya etiquetadas desde Gazebo
     (`--mundo incendio` o `--mundo bosque`).
   - `scripts/entrenar_yolo.py` entrena o hace ajuste fino con ellas (README, sección

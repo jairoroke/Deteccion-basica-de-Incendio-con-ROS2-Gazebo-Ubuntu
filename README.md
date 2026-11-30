@@ -165,6 +165,12 @@ sus clases se llamen `fuego` y `humo`, y cómo detecta en `yolo/imagenes_prueba/
 al menos 0.45 (`busqueda_incendio.confianza` en `config/parametros.yaml`). Detalles en el
 [tutorial](docs/tutorial_modelo_yolo.md).
 
+Para reentrenar con imágenes de la cámara del dron en vuelo (y etiquetarlas, por ejemplo, en
+Roboflow), `scripts/grabar_camara.py` guarda una imagen de `/cuadrirotor/camara` cada `--periodo`
+segundos de tiempo simulado mientras corre la simulación:
+
+    ~/.venvs/yolo/bin/python scripts/grabar_camara.py --salida ~/imagenes_dron --periodo 2
+
 ## Vehículos
 
 ![Tarot 650 Pro en Gazebo: gimbal con cámara al frente y batería bajo las placas](docs/tarot650pro.png)
