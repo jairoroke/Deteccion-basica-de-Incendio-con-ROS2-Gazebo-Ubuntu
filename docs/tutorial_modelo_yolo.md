@@ -312,6 +312,13 @@ El foco real está en **(8, 5)**: entre más cerca quede tu estimación, mejor d
 naranja y `humo` en celeste, con su confianza. El objetivo lleva esquinas gruesas y una línea desde
 el centro de la imagen.
 
+La vista 3D arranca mirando al incendio y el dron queda lejos. Para que la vista lo siga, en otra
+terminal:
+
+```bash
+cd ~/ros2_ws/src/cuadrirotor_sim && ~/.venvs/yolo/bin/python scripts/seguir_dron.py
+```
+
 **Con las herramientas de ROS 2.** Abre otra terminal y activa el workspace:
 
 ```bash
