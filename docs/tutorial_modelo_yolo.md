@@ -1,5 +1,9 @@
 # Tutorial: usar tu propio modelo YOLO (.pt) en la simulación con ROS 2 y Gazebo
 
+> Versión corta. La completa, con capturas de la simulación en cada paso y seis prácticas de
+> ROS 2, está en el [manual paso a paso](manual_ros2/README.md)
+> ([PDF](manual_ros2/Manual_detector_YOLO_ROS2_Gazebo.pdf)).
+
 Ya entrenaste tu red y tienes un archivo de pesos, por ejemplo `best.pt`. En este tutorial lo
 conectas a la simulación: el dron Tarot 650 Pro vuela en Gazebo, su cámara le pasa imágenes a
 **tu** red, tu red encuentra el fuego y el humo, y con eso el dron busca el incendio y lo orbita.
