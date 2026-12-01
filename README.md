@@ -7,8 +7,11 @@ Cadena completa: imagen de la cámara → detección (YOLO26: `fuego`, `humo`) �
 → referencia → control (PD o super-twisting adaptativo con discretización implícita).
 
 **¿Entrenaste tu propio modelo YOLO (`.pt`)?** Sigue el
-[tutorial para usarlo en la simulación](docs/tutorial_modelo_yolo.md): explica cómo funciona ROS 2
-en este proyecto, para qué sirve cada componente y cómo revisar y cargar tu modelo paso a paso.
+[manual paso a paso](docs/manual_ros2/README.md) ([PDF](docs/manual_ros2/Manual_detector_YOLO_ROS2_Gazebo.pdf)):
+continúa el manual de entrenamiento desde el paso 7, con capturas reales de la simulación en cada
+paso, y enseña a usar ROS 2 con seis prácticas mientras el dron vuela (nodos y tópicos, `ros2 bag`,
+parámetros en vivo, `ros2 topic pub` y un nodo propio). Hay una versión corta en el
+[tutorial](docs/tutorial_modelo_yolo.md).
 
 ## Así funciona
 
@@ -40,6 +43,7 @@ unos 16 ms por imagen.
   y cuadrirotor genérico), controladores PD y STA, detector YOLO (`yolo/incendio_yolo26n.pt`),
   planificador de búsqueda, viento y launch.
 - `src/cuadrirotor_gz_plugins`: sistemas de Gazebo (`FuerzaViento`, `ComandosMotores`).
+- `docs/manual_ros2/`: manual paso a paso con capturas y prácticas de ROS 2 (también en PDF).
 - `docs/tutorial_modelo_yolo.md`: tutorial para usar un modelo YOLO propio en la simulación.
 
 ## Instalar
