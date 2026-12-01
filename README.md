@@ -145,7 +145,9 @@ cada objeto queda encuadrado y etiquetado con su clase y confianza (`fuego` en n
 celeste). El objetivo, el fuego más confiable o, si no hay, el humo, se marca con esquinas gruesas y
 una línea desde el centro de la imagen. Usa la GPU si PyTorch tiene CUDA y, si no, la CPU
 (`dispositivo:=auto`). Los umbrales de confianza se ajustan con los parámetros `confianza`,
-`confianza_fuego` y `confianza_humo` del nodo.
+`confianza_fuego` y `confianza_humo` del nodo, también con la simulación corriendo:
+`ros2 param set /detector_yolo confianza 0.6` (y `ros2 param set /busqueda_incendio confianza 0.6`
+para el umbral con que las detecciones guían al dron).
 
 El modelo (`yolo/incendio_yolo26n.pt`) se ajustó también con imágenes del mundo `incendio`: el
 anterior, entrenado solo en `bosque`, tomaba por fuego los árboles simples de ese mundo. Evaluación
@@ -208,6 +210,20 @@ corría así hasta 1.2 m). Luego baja y orbita el foco.
 
 Verificado con el launch completo de ROS 2 (Tarot 650 Pro, mundo `incendio`, `controlador:=sta`,
 YOLO en CPU): foco estimado (7.9, 4.9) al iniciar el descenso, frente al real (8, 5).
+
+## Un nodo propio
+
+`scripts/alerta_incendio.py` es un nodo de ejemplo para aprender ROS 2 con la simulación: se
+suscribe a `/cuadrirotor/detecciones` y `/cuadrirotor/odometria`, y publica en `/alerta_incendio`
+dónde estaba el dron cuando la red vio fuego. Con la simulación corriendo, en otra terminal:
+
+    cd src/cuadrirotor_sim && python3 scripts/alerta_incendio.py --ros-args -p confianza:=0.8
+
+Para graficar un vuelo (altura en el tiempo y ruta vista desde arriba, con el foco real y el
+estimado), se graba con `ros2 bag` y se lee después, sin simulación:
+
+    ros2 bag record -o vuelo1 --topics /cuadrirotor/odometria /cuadrirotor/foco_estimado
+    ~/.venvs/yolo/bin/python scripts/graficar_vuelo.py vuelo1
 
 ## Pruebas
 
