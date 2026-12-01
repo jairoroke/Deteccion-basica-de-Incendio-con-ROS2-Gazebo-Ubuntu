@@ -439,6 +439,16 @@ ros2 launch cuadrirotor_sim simulacion.launch.py mision:=busqueda controlador:=s
 
 Después de editar `config/parametros.yaml`, vuelve a correr el paso 4 (`colcon build`).
 
+También puedes cambiarlos con la simulación corriendo, sin volver a lanzarla, desde otra terminal:
+
+```bash
+ros2 param set /detector_yolo confianza 0.6
+```
+
+```bash
+ros2 param set /busqueda_incendio confianza 0.6
+```
+
 ### Paso 8. Compara tu modelo con el del profesor
 
 ```bash

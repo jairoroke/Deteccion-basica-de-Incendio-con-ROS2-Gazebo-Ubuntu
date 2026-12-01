@@ -15,6 +15,7 @@ import os
 import time
 
 import numpy as np
+from rcl_interfaces.msg import SetParametersResult
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
@@ -24,6 +25,7 @@ from vision_msgs.msg import Detection2D, Detection2DArray, ObjectHypothesisWithP
 
 from cuadrirotor_sim.cajas import detecciones_de
 from cuadrirotor_sim.marcado import marcar
+from cuadrirotor_sim.parametros_vivos import revisar, umbrales
 
 
 class DetectorYolo(Node):
@@ -39,9 +41,11 @@ class DetectorYolo(Node):
         if not os.path.exists(v['modelo']):
             raise RuntimeError(f"No existe el modelo YOLO: {v['modelo']!r}")
         self.modelo = YOLO(v['modelo'])
+        self.cfg = {k: v[k] for k in ('confianza', 'confianza_fuego', 'confianza_humo')}
         self.conf = v['confianza']
-        self.umbral = {'fuego': v['confianza_fuego'] or self.conf,
-                       'humo': v['confianza_humo'] or self.conf}
+        self.umbral = umbrales(**self.cfg)
+        # Los umbrales se pueden cambiar en vivo: ros2 param set /detector_yolo confianza 0.6
+        self.add_on_set_parameters_callback(self._parametros)
         self.disp = v['dispositivo']
         if self.disp == 'auto':
             self.disp = '0' if torch.cuda.is_available() else 'cpu'
@@ -54,6 +58,17 @@ class DetectorYolo(Node):
         self.create_timer(v['periodo'], self._procesar)
         self.get_logger().info(f"YOLO listo: {os.path.basename(v['modelo'])}, clases {self.modelo.names}, "
                                f"dispositivo {self.disp}, umbrales {self.umbral}")
+
+    def _parametros(self, params):
+        cambios = {p.name: p.value for p in params}
+        razon = revisar(cambios, {k: (0.0, 1.0) for k in self.cfg})
+        if razon:
+            return SetParametersResult(successful=False, reason=razon)
+        self.cfg.update(cambios)
+        self.conf = self.cfg['confianza']
+        self.umbral = umbrales(**self.cfg)
+        self.get_logger().info(f'Umbrales cambiados: {self.umbral}')
+        return SetParametersResult(successful=True)
 
     def _imagen(self, msg):
         self.ultima = msg

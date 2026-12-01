@@ -36,6 +36,7 @@ import os
 from geometry_msgs.msg import PointStamped, Quaternion, Transform, Twist, Vector3
 from nav_msgs.msg import Odometry
 import numpy as np
+from rcl_interfaces.msg import SetParametersResult
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Empty, String
@@ -45,6 +46,7 @@ from vision_msgs.msg import Detection2DArray
 from cuadrirotor_sim.cajas import toca_borde
 from cuadrirotor_sim.dinamica import envolver, quat_a_rot
 from cuadrirotor_sim.geo import ORIGEN, enu_a_geodesica
+from cuadrirotor_sim.parametros_vivos import revisar
 
 RUTA = [-35.0, -30.0, 45.0, -30.0, 45.0, -10.0, -35.0, -10.0,
         -35.0, 10.0, 45.0, 10.0, 45.0, 30.0, -35.0, 30.0]
@@ -71,6 +73,8 @@ class BusquedaIncendio(Node):
             ('archivo_mapa', ''), ('origen_gps', list(ORIGEN)),
         ])
         self.v = {x.name: x.value for x in p}
+        # La confianza y la confirmación se pueden cambiar en vivo con ros2 param set.
+        self.add_on_set_parameters_callback(self._parametros)
         self.ruta = np.reshape(self.v['ruta'], (-1, 2))
         self.f = (self.v['camara_ancho'] / 2) / math.tan(self.v['camara_hfov'] / 2)
         self.Rc = rot_y(self.v['camara_pitch'])
@@ -98,6 +102,16 @@ class BusquedaIncendio(Node):
         self.create_subscription(Odometry, '/cuadrirotor/odometria', self._odom, 20)
         self.create_subscription(Detection2DArray, '/cuadrirotor/detecciones', self._detecciones, 10)
         self.create_timer(self.v['periodo'], self._paso)
+
+    def _parametros(self, params):
+        cambios = {p.name: p.value for p in params}
+        razon = revisar(cambios, {'confianza': (0.0, 1.0), 'confirmar': (1, 100)})
+        if razon:
+            return SetParametersResult(successful=False, reason=razon)
+        self.v.update(cambios)
+        self.get_logger().info(f"Confianza de la búsqueda: {self.v['confianza']}, "
+                               f"confirmar humo con {self.v['confirmar']} imágenes")
+        return SetParametersResult(successful=True)
 
     # ------------------------------------------------------------ utilidades
     def _ahora(self):
